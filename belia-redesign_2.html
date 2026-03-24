@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Bélia — Medicina Facial en Las Condes. Tratamientos de armonización facial, toxina botulínica y bioestimuladores realizados por cirujanas dentistas especialistas. Agenda tu evaluación.">
+<title>Bélia · Medicina Facial · Las Condes, Santiago</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F8F2ED;
+    --blush: #EDD8CE;
+    --rose: #C9907A;
+    --rose-dark: #A8705A;
+    --mauve: #7A5252;
+    --deep: #3E2422;
+    --muted: #9C7A72;
+    --white: #FDFAF8;
+    --border: rgba(201,144,122,0.2);
+    --border-soft: rgba(201,144,122,0.12);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    background: var(--cream);
+    color: var(--deep);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(248,242,237,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-soft);
+    transition: padding 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    color: var(--deep);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--rose); font-style: italic; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mauve);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--rose); }
+  .nav-cta {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--deep);
+    color: var(--cream);
+    padding: 0.65rem 1.5rem;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.25s;
+  }
+  .nav-cta:hover { background: var(--rose-dark); }
+  .nav-cta svg { width: 14px; height: 14px; fill: currentColor; }
+
+  /* ─── HERO ─────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+  .hero-content {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 4rem 5rem 6rem;
+  }
+  .hero-eyebrow {
+    font-size: 0.7rem; font-weight: 400; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--rose);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 40px; height: 1px; background: var(--rose);
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--deep);
+    margin-bottom: 1.5rem;
+  }
+  .hero-title em { font-style: italic; color: var(--rose); }
+  .hero-subtitle {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 420px;
+    margin-bottom: 3rem;
+  }
+  .hero-actions { display: flex; align-items: center; gap: 2rem; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--rose);
+    color: var(--white);
+    padding: 1rem 2.2rem;
+    font-size: 0.78rem; font-weight: 400;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.25s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--rose-dark); transform: translateY(-1px); }
+  .btn-secondary {
+    font-size: 0.78rem; font-weight: 400;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--mauve);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2px;
+    transition: color 0.2s;
+  }
+  .btn-secondary:hover { color: var(--rose); }
+  .hero-stats {
+    display: flex; gap: 2.5rem;
+    margin-top: 4rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border-soft);
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 400;
+    color: var(--rose);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem; font-weight: 400;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
+  .hero-visual {
+    position: relative;
+    overflow: hidden;
+    background: var(--blush);
+  }
+  .hero-visual img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    filter: sepia(8%) brightness(1.02);
+  }
+  .hero-visual-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, transparent 50%, rgba(62,36,34,0.18) 100%);
+  }
+  .hero-badge {
+    position: absolute; bottom: 2.5rem; left: 2.5rem;
+    background: rgba(248,242,237,0.92);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    padding: 1rem 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-badge-icon {
+    width: 36px; height: 36px;
+    background: var(--rose);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .hero-badge-icon svg { width: 18px; height: 18px; fill: white; }
+  .hero-badge-text p:first-child {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 500;
+    color: var(--deep);
+  }
+  .hero-badge-text p:last-child {
+    font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ─── TRUST BAR ────────────────────────────────── */
+  .trust-bar {
+    background: var(--deep);
+    padding: 1.25rem 6rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 0.75rem;
+    color: rgba(248,242,237,0.7);
+    font-size: 0.75rem; font-weight: 300; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .trust-item svg { width: 16px; height: 16px; fill: var(--rose); flex-shrink: 0; }
+  .trust-sep { width: 1px; height: 20px; background: rgba(248,242,237,0.15); }
+
+  /* ─── FILOSOFIA ─────────────────────────────────── */
+  .philosophy {
+    padding: 7rem 6rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .philosophy-visual {
+    position: relative;
+  }
+  .philosophy-img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    object-position: center top;
+    filter: sepia(6%) brightness(1.02);
+  }
+  .philosophy-accent {
+    position: absolute;
+    top: -1.5rem; right: -1.5rem;
+    width: 60%; aspect-ratio: 1;
+    border: 1px solid var(--border);
+    z-index: -1;
+  }
+  .philosophy-pill {
+    position: absolute;
+    bottom: 2rem; right: -2rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 1.25rem 1.5rem;
+    max-width: 200px;
+  }
+  .philosophy-pill-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem; font-weight: 400;
+    color: var(--rose); line-height: 1;
+  }
+  .philosophy-pill-txt {
+    font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted); margin-top: 0.4rem; line-height: 1.4;
+  }
+  .section-label-small {
+    font-size: 0.7rem; font-weight: 400; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--rose);
+    margin-bottom: 1.25rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-label-small::before {
+    content: ''; display: block;
+    width: 30px; height: 1px; background: var(--rose);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 300; line-height: 1.2;
+    color: var(--deep);
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--rose); }
+  .section-text {
+    font-size: 0.95rem; font-weight: 300;
+    line-height: 1.9; color: var(--muted);
+    margin-bottom: 1.25rem;
+  }
+  .pillars {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-top: 2rem;
+  }
+  .pillar {
+    padding: 1.25rem;
+    border: 1px solid var(--border-soft);
+    background: var(--white);
+  }
+  .pillar-icon {
+    width: 32px; height: 32px;
+    background: var(--blush);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 0.75rem;
+  }
+  .pillar-icon svg { width: 15px; height: 15px; fill: var(--rose-dark); }
+  .pillar-title {
+    font-size: 0.8rem; font-weight: 500;
+    letter-spacing: 0.05em; color: var(--deep);
+    margin-bottom: 0.35rem;
+  }
+  .pillar-text {
+    font-size: 0.78rem; font-weight: 300;
+    line-height: 1.6; color: var(--muted);
+  }
+
+  /* ─── TRATAMIENTOS ──────────────────────────────── */
+  .treatments { padding: 7rem 6rem; background: var(--white); }
+  .treatments-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 3.5rem;
+  }
+  .treatments-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5px;
+    background: var(--border-soft);
+  }
+  .treatment-card {
+    background: var(--cream);
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .treatment-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--rose);
+    transition: width 0.4s ease;
+  }
+  .treatment-card:hover { background: var(--white); }
+  .treatment-card:hover::after { width: 100%; }
+  .treatment-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 300;
+    color: var(--blush); line-height: 1;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+  .treatment-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 400;
+    color: var(--deep); line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .treatment-desc {
+    font-size: 0.82rem; font-weight: 300;
+    line-height: 1.7; color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+  .treatment-link {
+    font-size: 0.72rem; font-weight: 400;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--rose); text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .treatment-link svg { width: 14px; height: 14px; fill: currentColor; transition: transform 0.2s; }
+  .treatment-card:hover .treatment-link svg { transform: translateX(4px); }
+
+  /* ─── EQUIPO ─────────────────────────────────────── */
+  .team { padding: 7rem 6rem; }
+  .team-header { text-align: center; margin-bottom: 4rem; max-width: 600px; margin-inline: auto; margin-bottom: 4rem; }
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+  .team-card { text-align: center; }
+  .team-photo-wrap {
+    position: relative;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    background: var(--blush);
+    aspect-ratio: 3/4;
+  }
+  .team-photo-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: top;
+    filter: sepia(10%) brightness(1.0);
+    transition: transform 0.5s ease;
+  }
+  .team-card:hover .team-photo-wrap img { transform: scale(1.04); }
+  .team-photo-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(160deg, var(--blush) 0%, var(--cream) 100%);
+  }
+  .team-photo-placeholder svg { width: 60px; height: 60px; fill: var(--rose); opacity: 0.5; }
+  .team-role {
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--rose); margin-bottom: 0.4rem;
+  }
+  .team-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 400;
+    color: var(--deep); margin-bottom: 0.4rem;
+  }
+  .team-specialty {
+    font-size: 0.78rem; font-weight: 300;
+    color: var(--muted); line-height: 1.5;
+  }
+  .team-badge {
+    display: inline-block;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    color: var(--mauve);
+    font-size: 0.62rem; font-weight: 400;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  /* ─── TESTIMONIOS ───────────────────────────────── */
+  .testimonials {
+    background: var(--deep);
+    padding: 6rem 6rem;
+    overflow: hidden;
+  }
+  .testimonials-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+  .testimonials .section-label-small { justify-content: center; color: var(--rose); }
+  .testimonials .section-label-small::before { background: var(--rose); }
+  .testimonials .section-title { color: var(--cream); margin-inline: auto; }
+  .testi-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    font-weight: 300; font-style: italic;
+    line-height: 1.6;
+    color: rgba(248,242,237,0.8);
+    margin: 2.5rem 0 1.5rem;
+    position: relative;
+    padding: 0 3rem;
+  }
+  .testi-quote::before {
+    content: '"';
+    font-size: 6rem; line-height: 0;
+    position: absolute; left: 0; top: 1.5rem;
+    color: var(--rose); opacity: 0.4;
+    font-style: normal;
+  }
+  .testi-author {
+    font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--rose);
+  }
+  .testi-dots { display: flex; justify-content: center; gap: 0.5rem; margin-top: 2.5rem; }
+  .testi-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(248,242,237,0.2);
+    cursor: pointer; border: none; transition: background 0.2s;
+  }
+  .testi-dot.active { background: var(--rose); }
+
+  /* ─── CTA BANNER ────────────────────────────────── */
+  .cta-banner {
+    background: var(--blush);
+    padding: 5rem 6rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .cta-banner-text .section-title { margin-bottom: 0.5rem; }
+  .cta-banner-text p { font-size: 0.9rem; font-weight: 300; color: var(--muted); max-width: 450px; }
+  .cta-banner-actions { display: flex; flex-direction: column; gap: 1rem; flex-shrink: 0; }
+  .btn-wsp {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    background: #25D366; color: white;
+    padding: 1rem 2rem;
+    font-size: 0.78rem; font-weight: 400;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none;
+    transition: filter 0.2s, transform 0.2s;
+  }
+  .btn-wsp:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn-wsp svg { width: 18px; height: 18px; fill: white; flex-shrink: 0; }
+  .cta-contact-info {
+    font-size: 0.78rem; color: var(--muted);
+    display: flex; flex-direction: column; gap: 0.3rem;
+  }
+
+  /* ─── UBICACIÓN ─────────────────────────────────── */
+  .location {
+    padding: 6rem 6rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .location-map {
+    aspect-ratio: 4/3;
+    background: var(--blush);
+    overflow: hidden;
+    position: relative;
+  }
+  .location-map iframe {
+    width: 100%; height: 100%; border: 0;
+    filter: sepia(20%) brightness(1.0);
+  }
+  .location-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .location-icon {
+    width: 36px; height: 36px;
+    background: var(--blush);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .location-icon svg { width: 15px; height: 15px; fill: var(--rose-dark); }
+  .location-label {
+    font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--rose); margin-bottom: 0.3rem;
+  }
+  .location-value {
+    font-size: 0.9rem; font-weight: 300; color: var(--deep); line-height: 1.5;
+  }
+  .location-value a {
+    color: inherit; text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    transition: color 0.2s;
+  }
+  .location-value a:hover { color: var(--rose); }
+
+  /* ─── FOOTER ─────────────────────────────────────── */
+  footer {
+    background: var(--deep);
+    padding: 4rem 6rem 2.5rem;
+    color: rgba(248,242,237,0.5);
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 4rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(248,242,237,0.1);
+    margin-bottom: 2rem;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 1rem;
+    display: block;
+    text-decoration: none;
+  }
+  .footer-logo span { color: var(--rose); font-style: italic; }
+  .footer-tagline {
+    font-size: 0.82rem; font-weight: 300;
+    line-height: 1.7; color: rgba(248,242,237,0.45);
+    max-width: 280px; margin-bottom: 1.5rem;
+  }
+  .footer-social {
+    display: flex; gap: 0.75rem;
+  }
+  .footer-social a {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(248,242,237,0.15);
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .footer-social a:hover { border-color: var(--rose); background: rgba(201,144,122,0.1); }
+  .footer-social svg { width: 16px; height: 16px; fill: rgba(248,242,237,0.5); }
+  .footer-col-title {
+    font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(248,242,237,0.35);
+    margin-bottom: 1.25rem;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-links a {
+    font-size: 0.85rem; font-weight: 300;
+    color: rgba(248,242,237,0.55); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--rose); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.72rem;
+  }
+  .footer-bottom span { color: rgba(248,242,237,0.3); }
+  .footer-bottom a { color: var(--rose); text-decoration: none; opacity: 0.8; }
+
+  /* ─── FLOAT WA BUTTON ───────────────────────────── */
+  .wa-float {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 99;
+    width: 56px; height: 56px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.3);
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .wa-float:hover { transform: scale(1.08); box-shadow: 0 6px 25px rgba(37,211,102,0.4); }
+  .wa-float svg { width: 28px; height: 28px; fill: white; }
+
+  /* ─── RESPONSIVE ─────────────────────────────────── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-content { padding: 3rem 2rem; }
+    .hero-visual { min-height: 50vw; }
+    .philosophy, .location { grid-template-columns: 1fr; padding: 4rem 2rem; gap: 3rem; }
+    .philosophy-accent, .philosophy-pill { display: none; }
+    .treatments, .team { padding: 4rem 2rem; }
+    .treatments-grid, .team-grid { grid-template-columns: repeat(2, 1fr); }
+    .trust-bar { padding: 1rem 2rem; flex-wrap: wrap; gap: 1rem; }
+    .cta-banner { padding: 3.5rem 2rem; flex-direction: column; align-items: flex-start; }
+    .testimonials { padding: 4rem 2rem; }
+    footer { padding: 3rem 2rem; }
+    .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+    .treatments-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Bélia <span>by</span> Odontovespucio</a>
+  <ul class="nav-links">
+    <li><a href="#filosofia">Quiénes Somos</a></li>
+    <li><a href="#tratamientos">Tratamientos</a></li>
+    <li><a href="#equipo">Equipo</a></li>
+    <li><a href="#ubicacion">Contacto</a></li>
+  </ul>
+  <a class="nav-cta" href="https://api.whatsapp.com/message/ZUTIN2DNH2JZC1?autoload=1&app_absent=0" target="_blank">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    Agenda tu Evaluación
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Medicina Facial · Las Condes</p>
+    <h1 class="hero-title">
+      Tu rostro,<br>
+      <em>cuidado con</em><br>
+      precisión clínica
+    </h1>
+    <p class="hero-subtitle">
+      Un espacio donde la formación médica y la mirada estética se integran para acompañar tu proceso de forma consciente, armónica y progresiva.
+    </p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="https://api.whatsapp.com/message/ZUTIN2DNH2JZC1?autoload=1&app_absent=0" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Agendar Evaluación
+      </a>
+      <a class="btn-secondary" href="#tratamientos">Ver tratamientos</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">4+</div>
+        <div class="stat-label">Cirujanas Dentistas Especialistas</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Evaluación Clínica Personalizada</div>
+      </div>
+      <div>
+        <div class="stat-num">4</div>
+        <div class="stat-label">Tratamientos de Vanguardia</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=900&q=85&fit=crop&crop=center" alt="Espacio clínica estética Bélia" onerror="this.src='https://images.unsplash.com/photo-1560066984-138dadb4c035?w=900&q=85&fit=crop'">
+    <div class="hero-visual-overlay"></div>
+    <div class="hero-badge">
+      <div class="hero-badge-icon">
+        <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" stroke="white" stroke-width="2" fill="none"/></svg>
+      </div>
+      <div class="hero-badge-text">
+        <p>Respaldo Clínico</p>
+        <p>Odontovespucio · Las Condes</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    Formación Odontológica
+  </div>
+  <div class="trust-sep"></div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    Resultados Naturales y Progresivos
+  </div>
+  <div class="trust-sep"></div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+    Atención Personalizada
+  </div>
+  <div class="trust-sep"></div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    Equipo de 4 Especialistas
+  </div>
+  <div class="trust-sep"></div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    Las Condes · Santiago
+  </div>
+</div>
+
+<!-- FILOSOFIA -->
+<section class="philosophy" id="filosofia">
+  <div class="philosophy-visual">
+    <div class="philosophy-accent"></div>
+    <img class="philosophy-img" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=700&q=80&fit=crop&crop=faces,top" alt="Tratamiento facial" onerror="this.src='https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=700&q=80&fit=crop'">
+    <div class="philosophy-pill">
+      <div class="philosophy-pill-num">100%</div>
+      <div class="philosophy-pill-txt">Evaluación Clínica Previa al Tratamiento</div>
+    </div>
+  </div>
+  <div class="philosophy-content">
+    <p class="section-label-small">Nuestra Filosofía</p>
+    <h2 class="section-title">
+      Medicina facial<br>con <em>visión médica</em><br>del rostro
+    </h2>
+    <p class="section-text">
+      Bélia nace como el área de medicina facial de Odontovespucio, integrando formación odontológica, conocimiento anatómico profundo y experiencia clínica en tejidos faciales.
+    </p>
+    <p class="section-text">
+      Esta base nos permite trabajar con precisión, respeto por la biología y una mirada médica que prioriza la salud de tu piel sobre la intervención inmediata.
+    </p>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </div>
+        <div class="pillar-title">Base Clínica</div>
+        <div class="pillar-text">Cada tratamiento comienza con una evaluación médica completa</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">
+          <svg viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        </div>
+        <div class="pillar-title">Resultados Naturales</div>
+        <div class="pillar-text">Buscamos acompañar el envejecimiento de forma armónica y coherente</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">
+          <svg viewBox="0 0 24 24"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+        </div>
+        <div class="pillar-title">Bioestimulación</div>
+        <div class="pillar-text">Priorizamos tratamientos que activan la capacidad natural de regeneración</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">
+          <svg viewBox="0 0 24 24"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+        </div>
+        <div class="pillar-title">Mirada Individual</div>
+        <div class="pillar-text">Tu historia, tu piel y tu estructura facial son el punto de partida</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRATAMIENTOS -->
+<section class="treatments" id="tratamientos">
+  <div class="treatments-header">
+    <div>
+      <p class="section-label-small">Lo que ofrecemos</p>
+      <h2 class="section-title">Tratamientos <em>disponibles</em></h2>
+    </div>
+    <a class="btn-secondary" href="https://beliabyodontovespucio.com/tratamientos/" target="_blank">Ver todos los tratamientos</a>
+  </div>
+  <div class="treatments-grid">
+    <div class="treatment-card">
+      <span class="treatment-num">01</span>
+      <h3 class="treatment-name">Toxina Botulínica</h3>
+      <p class="treatment-desc">Tratamiento preciso para suavizar líneas de expresión y lograr un aspecto descansado y natural, sin perder movimiento facial.</p>
+      <a class="treatment-link" href="https://api.whatsapp.com/message/ZUTIN2DNH2JZC1" target="_blank">
+        Consultar
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="treatment-card">
+      <span class="treatment-num">02</span>
+      <h3 class="treatment-name">Perfilado y Relleno de Labios</h3>
+      <p class="treatment-desc">Definición y volumen natural adaptados a tu morfología facial, respetando la armonía y la proporción de tu rostro.</p>
+      <a class="treatment-link" href="https://api.whatsapp.com/message/ZUTIN2DNH2JZC1" target="_blank">
+        Consultar
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="treatment-card">
+      <span class="treatment-num">03</span>
+      <h3 class="treatment-name">Rellenos Faciales</h3>
+      <p class="treatment-desc">Restauración de volúmenes, definición de contornos y corrección de asimetrías con ácido hialurónico de alta calidad.</p>
+      <a class="treatment-link" href="https://api.whatsapp.com/message/ZUTIN2DNH2JZC1" target="_blank">
+        Consultar
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="treatment-card">
+      <span class="treatment-num">04</span>
+      <h3 class="treatment-name">Bioestimuladores de Colágeno</h3>
+      <p class="treatment-desc">Estimulación profunda de la regeneración natural del tejido para mejorar la calidad, firmeza y luminosidad de la piel progresivamente.</p>
+      <a class="treatment-link" href="https://api.whatsapp.com/message/ZUTIN2DNH2JZC1" target="_blank">
+        Consultar
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPO -->
+<section class="team" id="equipo">
+  <div class="team-header">
+    <p class="section-label-small" style="justify-content:center;">Nuestras Especialistas</p>
+    <h2 class="section-title" style="text-align:center;">Equipo <em>Clínico</em></h2>
+    <p class="section-text" style="text-align:center;margin-top:0.5rem;">Cirujanas dentistas con especialización en armonización facial y formación continua en medicina estética de vanguardia.</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-photo-wrap">
+        <img src="https://beliabyodontovespucio.com/wp-content/uploads/2026/01/ChatGPT-Image-28-ene-2026-10_27_27-a.m.png" alt="Dra. María Fernanda Díaz" onerror="this.parentElement.innerHTML='<div class=\'team-photo-placeholder\'><svg viewBox=\'0 0 24 24\'><path d=\'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\'/><circle cx=\'12\' cy=\'7\' r=\'4\'/></svg></div>'">
+      </div>
+      <div class="team-role">Directora Clínica</div>
+      <div class="team-name">Dra. María Fernanda Díaz</div>
+      <div class="team-specialty">Cirujana Dentista<br>Especialista en Endodoncia<br>Armonizadora Facial</div>
+      <span class="team-badge">Directora</span>
+    </div>
+    <div class="team-card">
+      <div class="team-photo-wrap">
+        <img src="https://beliabyodontovespucio.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-26-at-12.15.26-PM-1.jpeg" alt="Dra. Barbara Sepúlveda" onerror="this.parentElement.innerHTML='<div class=\'team-photo-placeholder\'><svg viewBox=\'0 0 24 24\'><path d=\'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\'/><circle cx=\'12\' cy=\'7\' r=\'4\'/></svg></div>'">
+      </div>
+      <div class="team-role">Especialista</div>
+      <div class="team-name">Dra. Barbara Sepúlveda</div>
+      <div class="team-specialty">Cirujana Dentista<br>Armonizadora Facial</div>
+    </div>
+    <div class="team-card">
+      <div class="team-photo-wrap">
+        <img src="https://beliabyodontovespucio.com/wp-content/uploads/2026/01/ChatGPT-Image-28-ene-2026-10_44_18-a.m.png" alt="Dra. Daniela Valdés" onerror="this.parentElement.innerHTML='<div class=\'team-photo-placeholder\'><svg viewBox=\'0 0 24 24\'><path d=\'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\'/><circle cx=\'12\' cy=\'7\' r=\'4\'/></svg></div>'">
+      </div>
+      <div class="team-role">Especialista</div>
+      <div class="team-name">Dra. Daniela Valdés</div>
+      <div class="team-specialty">Cirujana Dentista<br>Armonizadora Facial</div>
+    </div>
+    <div class="team-card">
+      <div class="team-photo-wrap">
+        <img src="https://beliabyodontovespucio.com/wp-content/uploads/2026/01/ChatGPT-Image-28-ene-2026-10_59_23-a.m.png" alt="Dra. Rossana Ortiz" onerror="this.parentElement.innerHTML='<div class=\'team-photo-placeholder\'><svg viewBox=\'0 0 24 24\'><path d=\'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\'/><circle cx=\'12\' cy=\'7\' r=\'4\'/></svg></div>'">
+      </div>
+      <div class="team-role">Especialista</div>
+      <div class="team-name">Dra. Rossana Ortiz</div>
+      <div class="team-specialty">Cirujana Dentista<br>Armonizadora Facial</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="testimonials">
+  <div class="testimonials-inner">
+    <p class="section-label-small" style="justify-content:center;">Lo que dicen nuestras pacientes</p>
+    <h2 class="section-title">Experiencias <em>reales</em></h2>
+    <div class="testi-slider">
+      <p class="testi-quote" id="testi-text">
+        El equipo de Bélia me explicó todo con mucha claridad antes de iniciar el tratamiento. El resultado fue completamente natural, exactamente lo que buscaba. Me siento más segura y más yo.
+      </p>
+      <p class="testi-author" id="testi-author">— Valentina M. · Paciente de Rellenos Faciales</p>
+    </div>
+    <div class="testi-dots">
+      <button class="testi-dot active" onclick="changeTesti(0)"></button>
+      <button class="testi-dot" onclick="changeTesti(1)"></button>
+      <button class="testi-dot" onclick="changeTesti(2)"></button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner">
+  <div class="cta-banner-text">
+    <p class="section-label-small">¿Lista para comenzar?</p>
+    <h2 class="section-title">Tu evaluación es el<br><em>primer paso</em></h2>
+    <p>Conversamos sobre tu piel, tus objetivos y te proponemos un plan de tratamiento a tu medida. Sin compromiso ni presión.</p>
+  </div>
+  <div class="cta-banner-actions">
+    <a class="btn-wsp" href="https://api.whatsapp.com/message/ZUTIN2DNH2JZC1?autoload=1&app_absent=0" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      Agendar por WhatsApp
+    </a>
+    <div class="cta-contact-info">
+      <span>+56 9 4086 4188</span>
+      <span>contacto@beliabyodontovespucio.com</span>
+    </div>
+  </div>
+</section>
+
+<!-- UBICACIÓN -->
+<section class="location" id="ubicacion">
+  <div class="location-content">
+    <p class="section-label-small">Dónde encontrarnos</p>
+    <h2 class="section-title">Estamos en<br><em>Las Condes</em></h2>
+    <div class="location-item">
+      <div class="location-icon">
+        <svg viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+      </div>
+      <div>
+        <div class="location-label">Dirección</div>
+        <div class="location-value">
+          <a href="https://maps.google.com/?q=Américo+Vespucio+Sur+107,+Las+Condes" target="_blank">
+            Américo Vespucio Sur 107, Of. 3<br>Las Condes, Santiago
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="location-item">
+      <div class="location-icon">
+        <svg viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+      </div>
+      <div>
+        <div class="location-label">WhatsApp</div>
+        <div class="location-value"><a href="https://wa.me/message/ZUTIN2DNH2JZC1" target="_blank">+56 9 4086 4188</a></div>
+      </div>
+    </div>
+    <div class="location-item">
+      <div class="location-icon">
+        <svg viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+      </div>
+      <div>
+        <div class="location-label">Email</div>
+        <div class="location-value"><a href="mailto:contacto@beliabyodontovespucio.com">contacto@beliabyodontovespucio.com</a></div>
+      </div>
+    </div>
+    <div class="location-item" style="border-bottom:none;">
+      <div class="location-icon">
+        <svg viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0H3"/></svg>
+      </div>
+      <div>
+        <div class="location-label">Instagram</div>
+        <div class="location-value"><a href="https://www.instagram.com/beliaesteticafacial/" target="_blank">@beliaesteticafacial</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="location-map">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3329.5!2d-70.5928!3d-33.4130!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9662ceced8a938eb%3A0x1234!2sAm%C3%A9rico%20Vespucio%20Sur%20107%2C%20Las%20Condes!5e0!3m2!1ses!2scl!4v1" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <a class="footer-logo" href="#">Bélia <span>by</span> Odontovespucio</a>
+      <p class="footer-tagline">Un espacio de medicina facial donde cada tratamiento comienza con una conversación y una mirada profunda sobre tu piel y tu historia.</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/beliaesteticafacial/" target="_blank" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="https://wa.me/message/ZUTIN2DNH2JZC1" target="_blank" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-col-title">Navegación</p>
+      <ul class="footer-links">
+        <li><a href="#">Inicio</a></li>
+        <li><a href="#filosofia">Quiénes Somos</a></li>
+        <li><a href="#tratamientos">Tratamientos</a></li>
+        <li><a href="#equipo">Equipo Clínico</a></li>
+        <li><a href="https://beliabyodontovespucio.com/blog/" target="_blank">Blog</a></li>
+        <li><a href="#ubicacion">Contacto</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Tratamientos</p>
+      <ul class="footer-links">
+        <li><a href="#">Toxina Botulínica</a></li>
+        <li><a href="#">Relleno de Labios</a></li>
+        <li><a href="#">Rellenos Faciales</a></li>
+        <li><a href="#">Bioestimuladores</a></li>
+        <li><a href="https://api.whatsapp.com/message/ZUTIN2DNH2JZC1" target="_blank">Agendar Evaluación</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Bélia by Odontovespucio · Todos los derechos reservados</span>
+    <a href="https://www.instagram.com/beliaesteticafacial/" target="_blank">@beliaesteticafacial</a>
+  </div>
+</footer>
+
+<!-- FLOAT WA -->
+<a class="wa-float" href="https://api.whatsapp.com/message/ZUTIN2DNH2JZC1?autoload=1&app_absent=0" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+const testimonials = [
+  { text: "El equipo de Bélia me explicó todo con mucha claridad antes de iniciar el tratamiento. El resultado fue completamente natural, exactamente lo que buscaba. Me siento más segura y más yo.", author: "— Valentina M. · Paciente de Rellenos Faciales" },
+  { text: "Vine asustada pensando que me vería diferente, pero la Dra. Díaz me propuso un plan muy gradual y respetuoso. Después de tres sesiones, mis amigas me preguntan qué hice porque me veo muy bien, no qué me inyectaron.", author: "— Catalina R. · Paciente de Toxina Botulínica" },
+  { text: "Lo que más valoro es que nunca me presionaron a hacer más de lo necesario. Tienen una mirada clínica real, no comercial. Eso es muy difícil de encontrar en estética facial.", author: "— Daniela F. · Paciente de Bioestimuladores" }
+];
+let currentTesti = 0;
+function changeTesti(i) {
+  currentTesti = i;
+  document.getElementById('testi-text').style.opacity = '0';
+  setTimeout(() => {
+    document.getElementById('testi-text').textContent = testimonials[i].text;
+    document.getElementById('testi-author').textContent = testimonials[i].author;
+    document.getElementById('testi-text').style.opacity = '1';
+  }, 200);
+  document.querySelectorAll('.testi-dot').forEach((d, idx) => d.classList.toggle('active', idx === i));
+}
+document.getElementById('testi-text').style.transition = 'opacity 0.2s';
+setInterval(() => changeTesti((currentTesti + 1) % 3), 6000);
+</script>
+</body>
+</html>
